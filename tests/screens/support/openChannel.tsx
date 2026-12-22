@@ -32,7 +32,11 @@ export async function show(screenPart: ReactNode) {
   return {
     user,
     /** Asks the server for news now, instead of waiting for the app's next check. */
-    checkForNews: () => act(() => queryClient.refetchQueries()),
+    checkForNews: () =>
+      act(async () => {
+        await queryClient.refetchQueries()
+        await new Promise((shown) => setTimeout(shown, 50))
+      }),
   }
 }
 
@@ -66,9 +70,4 @@ export async function openThread(messageId: string) {
   return opened
 }
 
-export const messageBox = () =>
-  screen.getByLabelText<HTMLTextAreaElement>('Message')
-export const sendButton = () =>
-  screen.getByRole<HTMLButtonElement>('button', { name: 'Send' })
-/** The row of the message with this text. */
-export const row = (text: string) => screen.getByText(text).closest('article')!
+export { messageBox, row, sendButton } from './find'

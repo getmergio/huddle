@@ -1,7 +1,14 @@
-// Runs before every screen test: a clean page and a clean fake server.
+// Runs before every test: a clean page and a clean fake server.
 import { cleanup } from '@testing-library/react'
+import type { ReactNode } from 'react'
 import { afterEach, beforeEach, vi } from 'vitest'
 import { fakeFetch, server } from './fakeServer'
+
+// ViewTransition (animations between screens) comes with Next.js, not with React itself.
+vi.mock('react', async (original) => ({
+  ...(await original<object>()),
+  ViewTransition: ({ children }: { children: ReactNode }) => children,
+}))
 
 // The real versions of these run on the server, so the fake server answers instead.
 vi.mock(

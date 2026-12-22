@@ -16,7 +16,7 @@ Mergio is not affiliated with the original project.
 | Sample messages always look recent                                                                                | Search only covers the last 30 days                       |
 | npm instead of pnpm; Next.js 16.5.3 instead of a preview version                                                  | The tools you already have, and a finished release        |
 | Next.js no longer adds instructions for AI tools (`next.config.ts`, `AGENTS.md`)                                  | Your files stay as they are                               |
-| Screen tests in `tests/screens/`, `vitest.config.mts` and `npm test`                                              | Fast tests that need no browser or server                 |
+| Tests in `tests/screens/` and `tests/app/`, `vitest.config.mts` and `npm test`                                    | Fast tests that need no browser or server                 |
 | `.github/workflows/mergio-check.yml` replaces the original workflow                                               | One simple check on every PR                              |
 | `.agents/` and `skills-lock.json` removed                                                                         | Instructions for AI tools, not needed here                |
 
@@ -29,7 +29,7 @@ Needs Node.js 22.18 or newer. No accounts, no keys.
 ```bash
 npm ci
 npm run db:setup     # makes prisma/dev.db with sample people and messages
-npm test             # the screen tests. Starting state: 10 passed
+npm test             # Starting state: 13 passed
 npm run dev          # the app at http://localhost:3000 (the first page takes a while)
 ```
 
@@ -40,5 +40,13 @@ Now and then the app shows a red `Hydration failed` message after you reload. Th
 this too: the page repairs itself, so you can close the message and carry on.
 
 To start over with fresh sample data, stop the app and run `npm run db:setup` again.
+
+## Two kinds of tests
+
+- `tests/screens/`: one screen with a **fake server**. The test decides what the server answers.
+- `tests/app/`: a screen with the app's **real server code** and an empty database in memory.
+  Use it when your change reaches the server. `tests/app/messages.test.tsx` shows how.
+
+Write your own tests in `tests/learner/`.
 
 `npm run test:e2e` runs the original project's own browser tests. You don't need them for Mergio.
