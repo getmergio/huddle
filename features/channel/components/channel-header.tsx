@@ -1,0 +1,59 @@
+import { ArrowLeft, Hash } from 'lucide-react'
+import { BackButton } from '@/components/ui/back-button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { getChannel } from '@/features/channel/channel-queries'
+
+export async function ChannelHeader({ channelId }: { channelId: string }) {
+  const channel = await getChannel(channelId)
+
+  return (
+    <header
+      className="border-divider dark:border-divider-dark bg-surface/80 dark:bg-surface-dark/80 sticky top-0 z-10 flex items-center justify-between gap-3 border-b px-5 py-3 backdrop-blur-lg max-md:items-start"
+      style={{ viewTransitionName: 'channel-header' }}
+    >
+      <div className="flex min-w-0 items-start gap-2">
+        <BackButton className="-ml-1.5 md:hidden" />
+        <div className="min-w-0">
+          <h1 className="flex items-center gap-1.5">
+            <Hash
+              aria-hidden
+              className="text-gray size-4 shrink-0"
+              strokeWidth={2.5}
+            />
+            {channel.name}
+          </h1>
+          <p className="text-muted dark:text-muted-dark mt-0.5 truncate text-sm max-md:whitespace-normal">
+            {channel.description}
+          </p>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+export function ChannelHeaderSkeleton() {
+  return (
+    <header
+      className="border-divider dark:border-divider-dark bg-surface dark:bg-surface-dark sticky top-0 z-10 flex items-center justify-between gap-3 border-b px-5 py-3 max-md:items-start"
+      style={{ viewTransitionName: 'channel-header' }}
+    >
+      <div className="flex min-w-0 items-start gap-2">
+        <div className="flex size-8 shrink-0 items-center justify-center md:hidden">
+          <ArrowLeft
+            aria-hidden
+            className="text-muted dark:text-muted-dark size-5"
+            strokeWidth={2}
+          />
+        </div>
+        <div className="min-w-0">
+          <h1 className="flex h-7 items-center">
+            <Skeleton className="h-4.5 w-40 rounded-full" />
+          </h1>
+          <p className="mt-0.5 flex h-5 items-center">
+            <Skeleton className="h-3 w-64 max-w-full rounded-full" />
+          </p>
+        </div>
+      </div>
+    </header>
+  )
+}

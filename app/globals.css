@@ -1,0 +1,336 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-gray: #9ca3af;
+  --color-muted: #6b7280;
+  --color-muted-dark: #8b8b93;
+  --color-divider-dark: #262626;
+  --color-divider: #e5e7eb;
+  --color-card-dark: #161616;
+  --color-card: #f7f7f8;
+  --color-surface-dark: #0b0b0c;
+  --color-surface: #ffffff;
+  --color-elevated-dark: #111112;
+  --color-elevated: #ffffff;
+
+  --color-primary: #1b50ff;
+  --color-primary-dark: #1340d1;
+  --color-primary-darker: #142f8b;
+  --color-accent: #1b50ff;
+  --color-accent-hover: #1340d1;
+  --color-accent-fade: #214fff22;
+
+  --color-success: #0fa958;
+  --color-danger: #e54848;
+  --color-warning: #f5a524;
+
+  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans);
+
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.04em;
+  --breakpoint-3xl: 120rem;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --animate-pending: pending 1.2s ease-in-out 150ms infinite both;
+}
+
+@keyframes pending {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes message-highlight {
+  0% {
+    background-color: rgb(from var(--color-accent) r g b / 0.14);
+  }
+  100% {
+    background-color: rgb(from var(--color-accent) r g b / 0);
+  }
+}
+
+.message-highlight {
+  animation: message-highlight 1.6s ease-out;
+}
+
+@keyframes channel-link-active {
+  from {
+    background-color: transparent;
+  }
+}
+
+.channel-link-active {
+  animation: channel-link-active 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .channel-link-active {
+    animation: none;
+  }
+}
+
+@media (width < 64rem) {
+  .channel-route-panel:has(
+    > [data-thread-panel]:not([style*='display: none'])
+  ) {
+    position: fixed;
+    z-index: 30;
+    inset: env(safe-area-inset-top) 0 calc(3.5rem + env(safe-area-inset-bottom));
+    display: block;
+    width: 100%;
+    background: var(--color-surface);
+  }
+
+  .dark
+    .channel-route-panel:has(
+      > [data-thread-panel]:not([style*='display: none'])
+    ) {
+    background: var(--color-surface-dark);
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply selection:bg-accent bg-surface dark:bg-surface-dark font-sans text-black antialiased selection:text-white dark:text-white;
+  }
+
+  h1 {
+    @apply font-sans text-xl font-bold tracking-tight text-black dark:text-white;
+  }
+
+  h2 {
+    @apply font-sans text-sm font-semibold tracking-tight text-black dark:text-white;
+  }
+
+  h3 {
+    @apply font-sans text-base font-semibold tracking-tight text-black dark:text-white;
+  }
+
+  :where(a, button, summary, [role='button']) {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  :where(button, summary, [role='button']) {
+    user-select: none;
+  }
+}
+
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem !important;
+  }
+
+  :where(a, button, summary, [role='button']):active {
+    opacity: 0.78;
+  }
+}
+
+.sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+body:has([data-user-switching]) main,
+body:has([data-user-switching]) nav[aria-label='Channels'] {
+  opacity: 0.5;
+  transition: opacity 200ms ease-out;
+}
+
+.skeleton-animation {
+  background: rgba(150, 150, 150, 0.16);
+  background: linear-gradient(
+    to right,
+    rgba(140, 140, 140, 0.14) 8%,
+    rgba(170, 170, 170, 0.22) 18%,
+    rgba(140, 140, 140, 0.14) 33%
+  );
+  background-size: 800px 104px;
+  animation: wave-lines 2s ease-out infinite;
+}
+
+@keyframes wave-lines {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+@keyframes typing-shimmer {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
+}
+
+.typing-shimmer {
+  animation: typing-shimmer 1.8s linear infinite;
+  background: linear-gradient(
+    90deg,
+    currentColor 20%,
+    rgba(255, 255, 255, 0.95) 50%,
+    currentColor 80%
+  );
+  background-clip: text;
+  background-size: 200% 100%;
+  color: var(--color-muted);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .typing-shimmer {
+  color: var(--color-muted-dark);
+}
+
+/* Client Component boundaries (demo): toggled by the `boundary-mode` class on <html>.
+   In @layer base so Tailwind position/radius utilities win — the outline must never
+   move the element it marks (e.g. an `absolute` play button). */
+@layer base {
+  html.boundary-mode [data-component] {
+    position: relative;
+    border-radius: 6px;
+  }
+
+  /* Sonner portals its toasts outside the tree, so they are matched by their own attribute. */
+  html.boundary-mode :is([data-component], [data-sonner-toast])::before {
+    content: attr(data-component);
+    position: absolute;
+    top: 0;
+    left: 0.5rem;
+    transform: translateY(-100%);
+    z-index: 9999;
+    padding: 1px 6px;
+    border-radius: 4px 4px 0 0;
+    background: #4f6ef7;
+    color: #fff;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  html.boundary-mode [data-sonner-toast]::before {
+    content: 'Toast';
+  }
+
+  /* Keep labels visible when the marked component intentionally clips overflow. */
+  html.boundary-mode [data-component][data-boundary-label-inside]::before {
+    transform: none;
+    border-radius: 0 0 4px 4px;
+  }
+}
+
+/* Unlayered: the outline has to beat `outline-none` utilities (Ariakit dialogs) and
+   Sonner's injected `[data-sonner-toast] { outline: none }`, which both win over @layer. */
+html.boundary-mode :is([data-component], [data-sonner-toast]) {
+  outline: 2px solid #4f6ef7;
+  outline-offset: -2px;
+}
+
+/* A feature boundary already communicates that its subtree is client-owned. */
+html.boundary-mode [data-component] [data-component] {
+  outline: none;
+}
+
+html.boundary-mode [data-component] [data-component]::before {
+  display: none;
+}
+
+.skeleton-animation:not([class*='rounded-']) {
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  .message-highlight,
+  .typing-shimmer,
+  .skeleton-animation {
+    animation: none !important;
+  }
+
+  .typing-shimmer {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(mobile-nav),
+::view-transition-group(demo-toolbar) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(mobile-nav),
+::view-transition-new(mobile-nav),
+::view-transition-new(demo-toolbar) {
+  animation: none;
+}
+
+::view-transition-old(demo-toolbar) {
+  display: none;
+}
+
+::view-transition-group(activity-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(activity-header) {
+  display: none;
+}
+::view-transition-new(activity-header) {
+  animation: none;
+}
+
+::view-transition-group(channel-header),
+::view-transition-group(thread-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(channel-header),
+::view-transition-new(channel-header),
+::view-transition-old(thread-header),
+::view-transition-new(thread-header) {
+  animation: none;
+}
