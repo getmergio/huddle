@@ -1,9 +1,8 @@
-import 'dotenv/config'
-import { PrismaPg } from '@prisma/adapter-pg'
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { PrismaClient } from '../generated/prisma/client'
 
 const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+  adapter: new PrismaBetterSqlite3({ url: 'file:./prisma/dev.db' }),
 })
 
 const users = [
@@ -279,6 +278,12 @@ const messages = [
   ],
 ] as const
 
+// The times above keep the messages in order. Everything moves forward together, so the
+// newest one is always a few minutes old: search only looks at the last 30 days.
+const NEWEST = Math.max(...messages.map((message) => Date.parse(message[4])))
+const SHIFT = Date.now() - 5 * 60_000 - NEWEST
+const sentAt = (time: string) => new Date(Date.parse(time) + SHIFT)
+
 async function main() {
   await prisma.message.deleteMany()
   await prisma.pinnedItem.deleteMany()
@@ -352,7 +357,7 @@ async function main() {
       ([id, channelId, userId, body, createdAt, parentId]) => ({
         body,
         channelId,
-        createdAt: new Date(createdAt),
+        createdAt: sentAt(createdAt),
         id,
         parentId: parentId ?? null,
         userId,
@@ -391,7 +396,7 @@ async function main() {
 
     const firstUnreadIndex = Math.max(0, topLevel.length - unread)
     const firstUnread = topLevel[firstUnreadIndex]
-    const readBefore = new Date(new Date(firstUnread[4]).getTime() - 1000)
+    const readBefore = new Date(sentAt(firstUnread[4]).getTime() - 1000)
 
     await prisma.channelMember.updateMany({
       data: { lastReadAt: readBefore },

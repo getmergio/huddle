@@ -171,7 +171,6 @@ export async function addMessage({
             userId: mentionedId,
           }
         }),
-        skipDuplicates: true,
       })
     }
   }

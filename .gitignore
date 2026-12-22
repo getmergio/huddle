@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # system files
 .DS_Store
+
+# the local database (npm run db:setup makes it)
+prisma/dev.db*

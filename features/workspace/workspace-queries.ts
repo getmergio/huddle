@@ -141,11 +141,18 @@ export async function markActivityItemsRead(userId: string, itemIds: string[]) {
     return false
   }
 
+  // SQLite can't skip duplicates by itself, so leave out the ones already read.
+  const alreadyRead = await prisma.activityRead.findMany({
+    select: { messageId: true },
+    where: { messageId: { in: itemIds }, userId },
+  })
+  const seen = new Set(alreadyRead.map((row) => row.messageId))
   const result = await prisma.activityRead.createMany({
-    data: itemIds.map((itemId) => {
-      return { messageId: itemId, userId }
-    }),
-    skipDuplicates: true,
+    data: [...new Set(itemIds)]
+      .filter((itemId) => !seen.has(itemId))
+      .map((itemId) => {
+        return { messageId: itemId, userId }
+      }),
   })
 
   return result.count > 0

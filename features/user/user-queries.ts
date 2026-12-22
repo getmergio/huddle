@@ -28,8 +28,8 @@ export async function searchUsers(query: string): Promise<User[]> {
     where: query
       ? {
           OR: [
-            { handle: { contains: query, mode: 'insensitive' } },
-            { name: { contains: query, mode: 'insensitive' } },
+            { handle: { contains: query } },
+            { name: { contains: query } },
           ],
         }
       : undefined,
