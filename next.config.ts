@@ -3,7 +3,7 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   cacheComponents: true,
   experimental: {
-    agentFeedback: true,
+    agentUpgrade: false,
     useOffline: true,
     inlineCss: true,
   },
