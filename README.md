@@ -1,3 +1,6 @@
+> **This is Mergio's course copy.** Its setup is different from the text below: read [MERGIO.md](MERGIO.md).
+> The original project is [aurorascharff/next16-team-chat](https://github.com/aurorascharff/next16-team-chat).
+
 <div align="center">
 
 <img src="public/logo.svg" alt="Huddle" width="72" height="72" />

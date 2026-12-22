@@ -1,0 +1,29 @@
+# Mergio check: types, screen tests and a build on every pull request.
+name: Mergio check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Types
+        run: npm run typecheck
+      - name: Screen tests
+        run: npm test
+      - name: The app builds
+        run: npm run db:setup && npm run build
