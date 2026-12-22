@@ -25,30 +25,24 @@
     "build": "next build",
     "format": "prettier --write .",
     "lint": "eslint .",
-    "prisma.push": "prisma db push",
-    "prisma.seed": "prisma db seed",
-    "prisma.studio": "prisma studio",
-    "prisma.reset": "prisma db push --force-reset && pnpm prisma.seed",
     "start": "next start",
     "test:e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:setup": "prisma db push && prisma db seed",
+    "db:studio": "prisma studio",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@ai-sdk/gateway": "^4.0.86",
     "@ariakit/react": "^0.4.35",
     "@prisma/adapter-better-sqlite3": "^7.8.0",
-    "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.8.0",
     "@tanstack/react-query": "^5.101.2",
-    "ai": "^7.0.106",
     "better-sqlite3": "^12.11.1",
     "clsx": "^2.1.1",
-    "dotenv": "^17.4.2",
     "geist": "^1.7.2",
     "lucide-react": "^1.27.0",
-    "next": "16.4.0-canary.59",
+    "next": "16.5.3",
     "next-themes": "^0.4.6",
-    "pg": "^8.22.0",
     "prisma": "^7.8.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -60,27 +54,25 @@
     "@next/playwright": "16.3.0",
     "@playwright/test": "^1.62.1",
     "@tailwindcss/postcss": "^4.3.3",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^20",
-    "@types/pg": "^8.20.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.3.0",
+    "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "^10.1.8",
+    "jsdom": "^26.1.0",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.22.2",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "better-sqlite3"
-    ]
-  },
-  "packageManager": "pnpm@10.34.3"
+  "engines": {
+    "node": ">=22.18"
+  }
 }
